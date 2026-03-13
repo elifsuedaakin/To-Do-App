@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app-container">
+    <header class="main-header">    
+        <div class="left-header">
+            <img src="images/sakura-tree.png" alt="Logo" class="logo-img">
+            <h1 class="app-title">To Do App</h1>
+        </div>
+        <div class="center-header">     
+            <div class="search-wrapper">    
+                <input type="text" id="search-input" placeholder="Görev ara..." autocomplete="off">
+                <button type="button" type="button" class="search-btn" id="search-btn" title="Ara">
+                   <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <div class="search-results-dropdown" id="search-results-dropdown">
+                    <div class="search-results-list" id="search-results-list"></div>
+                    <div class="search-no-results" id="search-no-results" style="display:none;">
+                        <i class="fa-regular fa-face-sad-tear"></i>
+                        <span>Sonuç bulunamadı</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="right-header">
+
+            <button type="button" type="button" class="header-btn" title="Ayarlar" id="settings-btn">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+            <button type="button" type="button" class="header-btn" title="Yardım" id="help-btn">
+                <i class="fa-solid fa-circle-question"></i>
+            </button>
+            <div class="profile-circle" title="Profil">E</div>
+        </div>
+    </header>
+
+    <div class="app-layout">
+
+        <aside class="sidebar" id="sidebar">
+            <button type="button" type="button" id="menu-toggle" class="menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="menu">
+                <li id="menu-gunum"><i class="fa-solid fa-sun"></i> Günüm</li>
+                <li id="menu-onemli"><i class="fa-solid fa-star"></i> Önemli</li>
+                <li id="menu-planlanan"><i class="fa-solid fa-calendar-days"></i> Planlanan</li>
+                <li id="menu-tamamlanan"><i class="fa-solid fa-check-circle"></i> Tamamlanan</li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <button type="button" type="button" id="content-menu-toggle" class="menu-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2>Günüm</h2>
+                <div class="sort-wrapper" id="sort-wrapper">
+                    <button type="button" class="sort-btn header-btn" id="sort-btn" title="Sırala">
+                        <i class="fa-solid fa-filter"></i>
+                    </button>
+                    <ul class="sort-dropdown" id="sort-dropdown">
+                        <li class="sort-option active" data-sort="default">
+                            <i class="fa-solid fa-clock-rotate-left"></i> Eklenme Tarihi
+                        </li>
+                        <li class="sort-option" data-sort="favorite">
+                            <i class="fa-solid fa-star"></i> Önem Sırası
+                        </li>
+                        <li class="sort-option" data-sort="duedate">
+                            <i class="fa-regular fa-calendar"></i> Son Tarih
+                        </li>
+                        <li class="sort-option" data-sort="alpha">
+                            <i class="fa-solid fa-arrow-down-a-z"></i> Alfabetik
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="add-task-container active">
+                <div class="add-task-expanded">
+                    <div class="task-input-row">
+                        <input type="text" placeholder="+ Görev Ekle" />
+                    </div>
+                    <div class="task-actions-row">
+                        <div class="task-options">
+                            <div class="option-wrapper">
+                                <button type="button" type="button" class="task-action-btn" id="calendar-btn" title="Son tarih seç">
+                                    <i class="fa-regular fa-calendar"></i>
+                                </button>
+                                <div class="option-dropdown" id="calendar-dropdown">
+                                    <div class="dropdown-header">Son Tarih Seç</div>
+                                    <ul>
+                                        <li data-action="today"><i class="fa-solid fa-calendar-day"></i> Bugün</li>
+                                        <li data-action="tomorrow"><i class="fa-solid fa-sun"></i> Yarın</li>
+                                        <li data-action="next-week"><i class="fa-solid fa-calendar-week"></i> Gelecek Hafta</li>
+                                        <li data-action="custom"><i class="fa-solid fa-calendar-plus"></i> Tarih Seç...</li>
+                                    </ul>
+                                    <input type="date" id="custom-date-picker">
+                                </div>
+                            </div>
+
+                            <div class="option-wrapper">
+                                <button type="button" type="button" class="task-action-btn" id="bell-btn" title="Anımsatıcı ekle">
+                                    <i class="fa-regular fa-bell"></i>
+                                </button>
+                                <div class="option-dropdown" id="bell-dropdown">
+                                    <div class="dropdown-header">Anımsatıcı Ekle</div>
+                                    <ul>
+                                        <li data-action="later-today"><i class="fa-regular fa-clock"></i> Bugün Sonra (18:00)</li>
+                                        <li data-action="tomorrow-morning"><i class="fa-solid fa-mug-hot"></i> Yarın Sabah (09:00)</li>
+                                        <li data-action="next-week"><i class="fa-solid fa-briefcase"></i> Gelecek Hafta (Pzt 09:00)</li>
+                                        <li data-action="custom"><i class="fa-solid fa-user-clock"></i> Tarih ve Saat Seç...</li>
+                                    </ul>
+                                    <input type="datetime-local" id="custom-datetime-picker">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" type="button" class="add-btn">Ekle</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Görev Listesi -->
+            <div id="gunum-view" class="view-container">
+                <div class="table-header">
+                    <span class="col-task-name">Görev Adı</span>
+                    <span class="col-date">Eklenme Tarihi</span>
+                    <span class="col-date">Son Bitiş Tarihi</span>
+                    <span class="col-importance">Önem Derecesi</span>
+                </div>
+                <ul id="task-list" class="task-list"></ul>
+            </div>
+
+            <!-- Planlanan View -->
+            <div id="planlanan-view" class="view-container" style="display: none;">
+                <div class="table-header">
+                    <span class="col-task-name">Görev Adı</span>
+                    <span class="col-date">Eklenme Tarihi</span>
+                    <span class="col-date">Son Bitiş Tarihi</span>
+                    <span class="col-importance">Önem Derecesi</span>
+                </div>
+                <div class="planlanan-section">
+                    <h3 class="planlanan-header" data-section="bugun"><span>Bugün</span><i class="fa-solid fa-chevron-down"></i></h3>
+                    <ul id="planlanan-list-bugun" class="task-list collapsed"></ul>
+                </div>
+                <div class="planlanan-section">
+                    <h3 class="planlanan-header" data-section="yarin"><span>Yarın</span><i class="fa-solid fa-chevron-down"></i></h3>
+                    <ul id="planlanan-list-yarin" class="task-list collapsed"></ul>
+                </div>
+                <div class="planlanan-section">
+                    <h3 class="planlanan-header" data-section="gelecek-hafta"><span>Gelecek Hafta</span><i class="fa-solid fa-chevron-down"></i></h3>
+                    <ul id="planlanan-list-gelecek-hafta" class="task-list collapsed"></ul>
+                </div>
+                <div class="planlanan-section">
+                    <h3 class="planlanan-header" data-section="sonra"><span>Daha Sonra</span><i class="fa-solid fa-chevron-down"></i></h3>
+                    <ul id="planlanan-list-sonra" class="task-list collapsed"></ul>
+                </div>
+            </div>
+
+            <div id="tamamlanan-view" class="view-container" style="display: none;">
+                <div class="table-header">
+                    <span class="col-task-name">Görev Adı</span>
+                    <span class="col-date">Eklenme Tarihi</span>
+                    <span class="col-date">Son Bitiş Tarihi</span>
+                    <span class="col-importance">Önem Derecesi</span>
+                </div>
+                <ul class="task-list"></ul>
+            </div>
+
+            <!-- ARAMA SONUÇLARI VIEW -->
+            <div id="arama-view" class="view-container" style="display: none;">
+                <div class="table-header">
+                    <span class="col-task-name">Görev Adı</span>
+                    <span class="col-date">Eklenme Tarihi</span>
+                    <span class="col-date">Son Bitiş Tarihi</span>
+                    <span class="col-importance">Önem Derecesi</span>
+                </div>
+                <ul id="arama-list" class="task-list"></ul>
+                <div id="arama-no-results" style="display:none; padding:40px; text-align:center; color:#bbb; font-family:'Nunito',sans-serif; font-size:15px;">
+                    <i class="fa-regular fa-face-sad-tear" style="font-size:32px; color:var(--pastel-pink); display:block; margin-bottom:10px;"></i>
+                    Aradığınız görev bulunamadı
+                </div>
+            </div>
+        </main>
+
+        <!-- SAĞ SIDEBAR - GÖREV DETAYLARI -->
+        <aside class="detail-sidebar" id="detail-sidebar">
+            <div class="detail-sidebar-inner">
+
+                <!-- Üst kısım: Checkbox + Görev Adı + Yıldız -->
+                <div class="detail-top-row">
+                    <div class="detail-checkbox" id="detail-checkbox">
+                        <i class="fa-solid fa-check" style="display:none;"></i>
+                    </div>
+                    <span class="detail-task-name" id="detail-task-name">Görev Adı</span>
+                    <button type="button" type="button" class="detail-fav-btn" id="detail-fav-btn">
+                        <i class="fa-regular fa-star"></i>
+                    </button>
+                </div>
+
+                <div class="detail-divider"></div>
+
+                <!-- Anımsatıcı -->
+                <div class="detail-row detail-reminder-row" id="detail-reminder-row">
+                    <div class="detail-row-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </div>
+                    <div class="detail-row-content">
+                        <span class="detail-row-label" id="detail-reminder-label">Bana anımsat</span>
+                    </div>
+                    <div class="option-wrapper">
+                        <div class="option-dropdown" id="detail-bell-dropdown">
+                            <div class="dropdown-header">Anımsatıcı Ekle</div>
+                            <ul>
+                                <li data-action="later-today"><i class="fa-regular fa-clock"></i> Bugün Sonra (18:00)</li>
+                                <li data-action="tomorrow-morning"><i class="fa-solid fa-mug-hot"></i> Yarın Sabah (09:00)</li>
+                                <li data-action="next-week"><i class="fa-solid fa-briefcase"></i> Gelecek Hafta (Pzt 09:00)</li>
+                                <li data-action="custom"><i class="fa-solid fa-user-clock"></i> Tarih ve Saat Seç...</li>
+                            </ul>
+                            <input type="datetime-local" id="detail-datetime-picker">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Son Tarih -->
+                <div class="detail-row detail-duedate-row" id="detail-duedate-row">
+                    <div class="detail-row-icon">
+                        <i class="fa-regular fa-calendar"></i>
+                    </div>
+                    <div class="detail-row-content">
+                        <span class="detail-row-label" id="detail-duedate-label">Son tarih ekle</span>
+                    </div>
+                    <div class="option-wrapper">
+                        <div class="option-dropdown" id="detail-calendar-dropdown">
+                            <div class="dropdown-header">Son Tarih Seç</div>
+                            <ul>
+                                <li data-action="today"><i class="fa-solid fa-calendar-day"></i> Bugün</li>
+                                <li data-action="tomorrow"><i class="fa-solid fa-sun"></i> Yarın</li>
+                                <li data-action="next-week"><i class="fa-solid fa-calendar-week"></i> Gelecek Hafta</li>
+                                <li data-action="remove"><i class="fa-solid fa-xmark"></i> Tarihi Kaldır</li>
+                                <li data-action="custom"><i class="fa-solid fa-calendar-plus"></i> Tarih Seç...</li>
+                            </ul>
+                            <input type="date" id="detail-date-picker">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-divider"></div>
+
+                <!-- Not alanı -->
+                <div class="detail-note-section">
+                    <label class="detail-note-label">
+                        <i class="fa-regular fa-note-sticky"></i> Not ekle
+                    </label>
+                    <textarea class="detail-note-textarea" id="detail-note-textarea" placeholder="Bu görev için bir not ekle..."></textarea>
+                </div>
+
+            </div>
+
+            <!-- Alt kısım: Kapat + Sil -->
+            <div class="detail-sidebar-footer">
+                <button type="button" type="button" class="detail-footer-btn" id="detail-close-btn" title="Ayrıntılı görünümü gizle">
+                    <i class="fa-solid fa-right-to-bracket fa-flip-horizontal"></i>
+                </button>
+                <span class="detail-footer-info" id="detail-created-info"></span>
+                <button type="button" type="button" class="detail-footer-btn detail-delete-btn" id="detail-delete-btn" title="Görevi sil">
+                    <i class="fa-regular fa-trash-can"></i>
+                </button>
+            </div>
+        </aside>
+
+    </div>
+</div>
+
+<!-- Silme Onay Modalı -->
+<div class="modal-overlay" id="delete-modal-overlay">
+    <div class="modal-box">
+        <div class="modal-icon">
+            <i class="fa-regular fa-trash-can"></i>
+        </div>
+        <h3 class="modal-title">Görevi sil</h3>
+        <p class="modal-text">Bu görevi silmek istediğinize emin misiniz? Bu işlem geri alınamaz.</p>
+        <div class="modal-actions">
+            <button type="button" type="button" class="modal-btn modal-cancel" id="modal-cancel-btn">İptal</button>
+            <button type="button" type="button" class="modal-btn modal-confirm" id="modal-confirm-btn">Görevi Sil</button>
+        </div>
+    </div>
+</div>
+
+<div id="sakura-container"></div>
+
+
+	<!-- AYARLAR MODAL -->
+	<div class="settings-modal-overlay" id="settings-modal-overlay">
+		<div class="settings-modal">
+			<div class="help-modal-header">
+				<h3><i class="fa-solid fa-gear"></i> Ayarlar</h3>
+				<button type="button" class="help-close-x" id="settings-close-x"><i class="fa-solid fa-xmark"></i></button>
+			</div>
+			<div class="faq-list" style="margin-bottom:0;">
+				<div class="settings-row">
+					<span class="settings-row-label"><i class="fa-solid fa-check-double"></i> Tümünü Tamamlandı İşaretle</span>
+					<button type="button" class="settings-action-btn" id="mark-all-done-btn"><i class="fa-solid fa-check"></i></button>
+				</div>
+				<div class="settings-row">
+					<span class="settings-row-label"><i class="fa-solid fa-trash"></i> Tüm Görevleri Sil</span>
+					<button type="button" class="settings-action-btn danger" id="delete-all-btn"><i class="fa-solid fa-trash"></i></button>
+				</div>
+			</div>
+			<button type="button" class="settings-close-btn" id="settings-close-btn">Kapat</button>
+		</div>
+	</div>
+	<!-- YARDIM MODAL -->
+	<div class="settings-modal-overlay" id="help-modal-overlay">
+		<div class="settings-modal help-modal">
+			<div class="help-modal-header">
+				<h3><i class="fa-solid fa-circle-question"></i> Yardım</h3>
+				<button type="button" class="help-close-x" id="help-close-x"><i class="fa-solid fa-xmark"></i></button>
+			</div>
+
+			<p class="help-intro">Sakura To Do, görevlerini güzelce yönetmeni için tasarlanmış bir yapılacaklar uygulamasıdır. 🌸</p>
+
+			<div class="faq-list">
+
+				<div class="faq-item">
+					<button type="button" class="faq-question">
+						<span>Görev nasıl eklerim?</span>
+						<i class="fa-solid fa-chevron-down"></i>
+					</button>
+					<div class="faq-answer">
+						Alt kısımdaki "Görev ekle" alanına tıkla, görev adını yaz ve <strong>Enter</strong>'a bas ya da <strong>Ekle</strong> butonuna tıkla. Görev eklemeden önce takvim veya zil ikonlarıyla son tarih ve anımsatıcı da ayarlayabilirsin.
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<button type="button" class="faq-question">
+						<span>Yaklaşan görevlerimi nerede görebilirim?</span>
+						<i class="fa-solid fa-chevron-down"></i>
+					</button>
+					<div class="faq-answer">
+						Sol menüden <strong>Planlanan</strong> sayfasına git. Görevlerin son tarihine göre otomatik olarak <em>Bugün</em>, <em>Yarın</em>, <em>Gelecek Hafta</em> ve <em>Daha Sonra</em> bölümlerine ayrılır.
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<button type="button" class="faq-question">
+						<span>Görevi önemli olarak nasıl işaretlerim?</span>
+						<i class="fa-solid fa-chevron-down"></i>
+					</button>
+					<div class="faq-answer">
+						Görevin sağındaki <strong>yıldız ikonuna</strong> tıkla. Yıldızlanan görevler <strong>Önemli</strong> sayfasında listelenir.
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<button type="button" class="faq-question">
+						<span>Anımsatıcı nasıl ayarlarım?</span>
+						<i class="fa-solid fa-chevron-down"></i>
+					</button>
+					<div class="faq-answer">
+						Göreve tıklayarak sağ paneli aç, <strong>zil ikonuna</strong> tıkla ve bir zaman seç. Belirlenen saatte tarayıcı bildirimi alırsın. Bildirime izin vermemişsen ekranda uyarı çıkar.
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<button type="button" class="faq-question">
+						<span>Tamamlanan görevleri nerede bulabilirim?</span>
+						<i class="fa-solid fa-chevron-down"></i>
+					</button>
+					<div class="faq-answer">
+						Sol menüden <strong>Tamamlanan</strong> sayfasına git. Checkbox'ı işaretlediğin tüm görevler otomatik olarak buraya taşınır.
+					</div>
+				</div>
+
+				<div class="faq-item">
+					<button type="button" class="faq-question">
+						<span>Görev arama nasıl çalışır?</span>
+						<i class="fa-solid fa-chevron-down"></i>
+					</button>
+					<div class="faq-answer">
+						Üst kısımdaki arama kutusuna yazmaya başla — hangi sayfada olursan ol tüm görevlerin arasında anlık arama yapılır. Arama kutusunu temizleyince bulunduğun sayfaya geri dönersin.
+					</div>
+				</div>
+
+			</div>
+
+			<button type="button" class="settings-close-btn" id="help-close-btn">Kapat</button>
+		</div>
+	</div>
+<script src="script.js"></script>
+</body>
+</html>
